@@ -1,6 +1,6 @@
-import { getPost, getPostMetas } from '$lib/posts';
-import { DEFAULT_LOCALE, blogPath, isLocale, postPath, rssPath } from '$lib/i18n';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '$lib/config';
+import { getPost, getPostMetas } from '#lib/posts.ts';
+import { DEFAULT_LOCALE, blogPath, isLocale, postPath, rssPath } from '#lib/i18n.ts';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '#lib/config.ts';
 import type { RequestHandler } from './$types';
 
 function escapeXml(value: string): string {

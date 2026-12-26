@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { getPost } from '$lib/posts';
-import { DEFAULT_LOCALE, isLocale } from '$lib/i18n';
+import { getPost } from '#lib/posts.ts';
+import { DEFAULT_LOCALE, isLocale } from '#lib/i18n.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {

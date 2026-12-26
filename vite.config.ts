@@ -1,8 +1,19 @@
+import * as compiler from '@rsvelte/rsvelte/compiler';
+import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		sveltekit({
+			// svelte/compiler の代わりに Rust 製の rsvelte でコンパイルする。
+			compiler,
+			compilerOptions: { runes: true },
+			// Cloudflare Workers (Static Assets) 向けに出力する。出力先と Worker の
+			// エントリは wrangler.jsonc の `main` / `assets.directory` に従う。
+			adapter: adapter(),
+		}),
+	],
 	build: {
 		/*
 		 * フォントは絶対にインライン化しない。

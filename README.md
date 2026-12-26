@@ -1,9 +1,9 @@
 # blog.baseballyama.com
 
-Portfolio + blog built with SvelteKit, compiled end-to-end by the Rust
-[rsvelte](https://github.com/baseballyama/rsvelte) compiler
-(`@sveltejs/vite-plugin-svelte` is redirected to `@rsvelte/vite-plugin-svelte`
-via `pnpm.overrides`).
+Portfolio + blog built with SvelteKit. [rsvelte](https://github.com/baseballyama/rsvelte),
+a Svelte toolchain written in Rust, compiles, lints, formats and type-checks it.
+rsvelte works only with the exact `svelte` version in its `peerDependencies`, so
+update the two together.
 
 Deployed as a **multi-page app** on **Cloudflare Workers**: HTML is server-rendered
 at the edge and cached with the Cache API, and no framework JavaScript is shipped
@@ -11,7 +11,7 @@ to the browser.
 
 ## Requirements
 
-- Node.js 22+
+- Node.js 26+
 - pnpm
 
 ## Usage
@@ -29,7 +29,7 @@ pnpm build
 pnpm preview          # Node (fast)
 pnpm preview:workers  # real workerd runtime via `wrangler dev`
 
-# Type-check (@rsvelte/svelte-check + tsgo)
+# Type-check (rsvelte typecheck + tsrs)
 pnpm check
 
 # Lint / format

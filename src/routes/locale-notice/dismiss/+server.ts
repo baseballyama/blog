@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { LOCALE_NOTICE_COOKIE } from '$lib/locale-notice';
+import { LOCALE_NOTICE_COOKIE } from '#lib/locale-notice.ts';
 import type { RequestHandler } from './$types';
 
 /** 1 年。閉じた判断はそのくらい覚えていてよい */

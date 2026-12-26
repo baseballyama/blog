@@ -1,13 +1,6 @@
-overrides:
-  '@sveltejs/vite-plugin-svelte': 'npm:@rsvelte/vite-plugin-svelte@^0.5.0'
-  '@rsvelte/vite-plugin-svelte-native': '^0.3.0'
-
 # Replaces onlyBuiltDependencies (removed in v11); map of name -> allowed.
 allowBuilds:
   '@resvg/resvg-js': true
-  '@rsvelte/fmt': true
-  '@rsvelte/lint': true
-  '@rsvelte/vite-plugin-svelte-native': true
   esbuild: true
   # wrangler dev / deploy が使う Workers ランタイム本体
   workerd: true
@@ -15,13 +8,7 @@ allowBuilds:
 # Supply-chain protection: pnpm 11 defaults minimumReleaseAge to 1440 (24h).
 # We keep the 24h gate but exclude packages this repo intentionally adopts on
 # release day. All of them enter the repo only via a Renovate PR gated by CI:
-#   - @rsvelte/*        : first-party packages authored by the repo owner
-#   - oxfmt / @oxfmt/*  : oxc formatter + its platform binding scope
-#   - oxlint / @oxlint/*: oxc linter + its platform binding scope
+#   - @rsvelte/* : first-party packages authored by the repo owner
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - '@rsvelte/*'
-  - 'oxfmt'
-  - '@oxfmt/*'
-  - 'oxlint'
-  - '@oxlint/*'

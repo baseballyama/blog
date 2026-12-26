@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { version } from '$app/environment';
-	import { profile } from '$lib/data/profile';
-	import { contributions } from '$lib/data/contributions';
-	import { projectGroups } from '$lib/data/projects';
-	import { talkYears, primaryUrl } from '$lib/data/talks';
-	import { DEFAULT_LOCALE, blogPath, postPath } from '$lib/i18n';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
-	import SocialLinks from '$lib/components/SocialLinks.svelte';
-	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '$lib/config';
+	import { version } from '$app/env';
+	import { profile } from '#lib/data/profile.ts';
+	import { contributions } from '#lib/data/contributions.ts';
+	import { projectGroups } from '#lib/data/projects.ts';
+	import { talkYears, primaryUrl } from '#lib/data/talks.ts';
+	import { DEFAULT_LOCALE, blogPath, postPath } from '#lib/i18n.ts';
+	import ProjectCard from '#lib/components/ProjectCard.svelte';
+	import SocialLinks from '#lib/components/SocialLinks.svelte';
+	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '#lib/config.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
