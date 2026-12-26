@@ -33,7 +33,7 @@ export const profile: Profile = {
 		{
 			company: 'Fujitsu',
 			period: 'Joined in 2015',
-			description: 'I joined after studying economics at Keio University.',
+			description: 'I joined after graduating from Keio University.',
 		},
 	],
 	interests: [

@@ -64,8 +64,8 @@
 			</p>
 			<p>
 				I'm also a member of the
-				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team. My
-				open source work focuses on compilers, static analysis and developer tooling.
+				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team.
+				My open source work focuses on compilers, static analysis and developer tooling.
 			</p>
 		</div>
 
