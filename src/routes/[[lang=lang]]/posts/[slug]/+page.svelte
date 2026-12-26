@@ -68,9 +68,9 @@
 		<h1 class="article-title" lang={post.locale}>{post.title}</h1>
 		<p class="article-meta">
 			{post.date} /
-			<a href="https://github.com/{post.author}" target="_blank" rel="noopener noreferrer"
-				>{post.author}</a
-			>
+			<a href="https://github.com/{post.author}" target="_blank" rel="noopener noreferrer">
+				{post.author}
+			</a>
 			/ {readingTime(locale, post.readingMinutes)}
 			{#if hasTranslation}
 				<a class="lang-switch" href={postPath(other, post.slug)} hreflang={other}>

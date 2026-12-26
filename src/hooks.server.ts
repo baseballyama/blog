@@ -26,13 +26,7 @@ const EDGE_CACHE_CONTROL = `public, max-age=${EDGE_MAX_AGE}, immutable`;
  * たびに本文を丸ごと再取得させるだけになる。短い max-age を与えて
  * ブラウザキャッシュから返す方が速く、転送量も小さい。
  *
- * `private` には 2 つの役割がある。
- *   1. 言語バリアントを含む HTML を共有キャッシュに置かせない。
- *   2. adapter-cloudflare の Worker は worktop 経由で「Cache-Control が付いた
- *      レスポンスを*素の URL*をキーに Cache API へ載せる」処理を内蔵しており、
- *      そのキーは言語バリアントも version も区別しない。`private` はその層の
- *      判定 (`/(private|no-cache|no-store)/i`) に弾かれるので、内蔵キャッシュを
- *      迂回して下の版数付きキーだけが効く。
+ * `private` は、言語バリアントを含む HTML を共有キャッシュに置かせないため。
  *
  * 代償はデプロイ直後の最大 60 秒だけ古い HTML が見えること。エッジ側はキーに
  * version が入っていて常に最新なので、影響はその間に再訪した利用者に限られる。

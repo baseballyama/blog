@@ -109,12 +109,6 @@ Content is fully determined by those three things, so:
   from the browser's own cache with no network round trip at all. `private` also
   keeps the locale-specific HTML out of shared caches.
 
-The `private` is load-bearing beyond privacy: `adapter-cloudflare`'s Worker has
-its own built-in Cache API layer keyed on the bare URL, which would not
-distinguish locale variants or build versions. `private` trips that layer's
-`/(private|no-cache|no-store)/i` check, so it skips the response and only the
-versioned key above applies.
-
 Responses carry `x-edge-cache: HIT | MISS | BYPASS` for inspection.
 
 > **Cloudflare strips `ETag` from `text/html`.** Measured: `/rss.xml` and images

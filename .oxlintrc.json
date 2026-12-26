@@ -1,10 +1,5 @@
 {
-	"plugins": [
-		"typescript",
-		"unicorn",
-		"oxc",
-		"import"
-	],
+	"plugins": ["typescript", "unicorn", "oxc", "import"],
 	"categories": {
 		"correctness": "error",
 		"suspicious": "warn",
@@ -19,13 +14,7 @@
 			}
 		],
 		"svelte/no-unused-class-name": "off",
-		"svelte/no-navigation-without-resolve": "off",
-		"svelte/no-at-const-tags": "off"
+		"svelte/no-navigation-without-resolve": "off"
 	},
-	"ignorePatterns": [
-		"build",
-		".svelte-kit",
-		".svelte-check",
-		"static"
-	]
+	"ignorePatterns": ["build", ".svelte-kit", ".svelte-check", "static"]
 }

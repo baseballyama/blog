@@ -58,14 +58,14 @@
 		<div class="hero-intro">
 			<p>
 				I'm VP of Technology and Executive Officer at
-				<a href="https://flyle.io" target="_blank" rel="noopener noreferrer">Flyle</a>, where I lead the
-				architecture and development of SaaS products, AI agents and real-time voice infrastructure. I
-				still write code.
+				<a href="https://flyle.io" target="_blank" rel="noopener noreferrer">Flyle</a>, where I lead
+				the architecture and development of SaaS products, AI agents and real-time voice
+				infrastructure. I still write code.
 			</p>
 			<p>
 				I'm also a member of the
-				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team. My open
-				source work focuses on compilers, static analysis and developer tooling.
+				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team.
+				My open source work focuses on compilers, static analysis and developer tooling.
 			</p>
 		</div>
 
@@ -195,7 +195,7 @@
 			</div>
 			<ul class="talk-list">
 				{#each year.talks as talk (talk.title)}
-					{@const primary = primaryUrl(talk)}
+					{const primary = $derived(primaryUrl(talk))}
 					<li class="talk">
 						<p class="talk-meta">
 							<time datetime={talk.date}>{talk.date}</time>
