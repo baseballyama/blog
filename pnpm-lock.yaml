@@ -184,19 +184,19 @@ importers:
         version: 0.11.0(svelte@5.62.0)(tsrs@7.1.0)
       '@sveltejs/adapter-cloudflare':
         specifier: ^8.0.4
-        version: 8.0.4(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.6))
+        version: 8.0.4(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.12))
       '@sveltejs/kit':
         specifier: ^3.7.0
-        version: 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))
+        version: 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.4.0
-        version: 7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))
+        version: 7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))
       '@types/node':
         specifier: ^26.0.0
-        version: 26.6.6
+        version: 26.6.12
       sharp:
         specifier: ^0.35.3
-        version: 0.35.5(@types/node@26.6.6)
+        version: 0.35.5(@types/node@26.6.12)
       svelte:
         specifier: 5.62.0
         version: 5.62.0
@@ -208,10 +208,10 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.0.12
-        version: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)
+        version: 8.3.5(@types/node@26.6.12)(esbuild@0.28.2)
       wrangler:
         specifier: ^4.176.1
-        version: 4.177.0(@types/node@26.6.6)
+        version: 4.177.0(@types/node@26.6.12)
 
 packages:
 
@@ -1068,8 +1068,8 @@ packages:
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
 
-  '@types/node@26.6.6':
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -1740,13 +1740,13 @@ snapshots:
     optionalDependencies:
       workerd: 1.20261217.1
 
-  '@cloudflare/vite-plugin@1.72.4(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.6))':
+  '@cloudflare/vite-plugin@1.72.4(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.12))':
     dependencies:
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261217.1)
-      miniflare: 5.20261217.0(@types/node@26.6.6)
+      miniflare: 5.20261217.0(@types/node@26.6.12)
       unenv: 2.0.0-rc.24
-      vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)
-      wrangler: 4.177.0(@types/node@26.6.6)
+      vite: 8.3.5(@types/node@26.6.12)(esbuild@0.28.2)
+      wrangler: 4.177.0(@types/node@26.6.12)
       ws: 8.23.1
     transitivePeerDependencies:
       - '@types/node'
@@ -2161,13 +2161,13 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-cloudflare@8.0.4(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.6))':
+  '@sveltejs/adapter-cloudflare@8.0.4(@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.12))':
     dependencies:
-      '@cloudflare/vite-plugin': 1.72.4(@types/node@26.6.6)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.6))
+      '@cloudflare/vite-plugin': 1.72.4(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))(workerd@1.20261217.1)(wrangler@4.177.0(@types/node@26.6.12))
       '@rolldown/pluginutils': 1.0.1
-      '@sveltejs/kit': 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))
+      '@sveltejs/kit': 3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))
       magic-string: 1.5.3
-      wrangler: 4.177.0(@types/node@26.6.6)
+      wrangler: 4.177.0(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@types/node'
       - bufferutil
@@ -2176,12 +2176,12 @@ snapshots:
       - vite
       - workerd
 
-  '@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))':
+  '@sveltejs/kit@3.7.0(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)))(svelte@5.62.0)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@rolldown/pluginutils': 1.0.1
       '@standard-schema/spec': 1.1.0
-      '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))
+      '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))
       cookie: 2.0.2
       devalue: 6.0.4
       esm-env: 1.2.2
@@ -2189,16 +2189,16 @@ snapshots:
       mrmime: 2.0.1
       sirv: 3.0.2
       svelte: 5.62.0
-      vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)
+      vite: 8.3.5(@types/node@26.6.12)(esbuild@0.28.2)
     optionalDependencies:
       typescript: 6.0.3
 
-  '@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))':
+  '@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.62.0)(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))':
     dependencies:
       obug: 3.0.0
       svelte: 5.62.0
-      vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)
-      vitefu: 1.1.3(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2))
+      vite: 8.3.5(@types/node@26.6.12)(esbuild@0.28.2)
+      vitefu: 1.1.3(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2))
 
   '@tsrs/darwin-arm64@7.1.0':
     optional: true
@@ -2345,7 +2345,7 @@ snapshots:
 
   '@types/geojson@7946.0.16': {}
 
-  '@types/node@26.6.6':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -2354,7 +2354,7 @@ snapshots:
 
   '@types/ws@8.5.10':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -2761,12 +2761,12 @@ snapshots:
       ts-dedent: 2.3.0
       uuid: 14.0.3
 
-  miniflare@5.20261217.0(@types/node@26.6.6):
+  miniflare@5.20261217.0(@types/node@26.6.12):
     dependencies:
       '@cloudflare/workers-types': 5.20261217.1
       '@cspotcode/source-map-support': 0.8.1
       '@types/ws': 8.5.10
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.12)
       undici: 8.13.1
       workerd: 1.20261217.1
       ws: 8.23.1
@@ -2777,12 +2777,12 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  miniflare@5.20261217.1(@types/node@26.6.6):
+  miniflare@5.20261217.1(@types/node@26.6.12):
     dependencies:
       '@cloudflare/workers-types': 5.20261217.1
       '@cspotcode/source-map-support': 0.8.1
       '@types/ws': 8.5.10
-      sharp: 0.35.5(@types/node@26.6.6)
+      sharp: 0.35.5(@types/node@26.6.12)
       undici: 8.13.1
       workerd: 1.20261217.1
       ws: 8.23.1
@@ -2860,7 +2860,7 @@ snapshots:
 
   semver@7.8.5: {}
 
-  sharp@0.35.5(@types/node@26.6.6):
+  sharp@0.35.5(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -2891,7 +2891,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.5
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   sirv@3.0.2:
     dependencies:
@@ -2963,7 +2963,7 @@ snapshots:
 
   uuid@14.0.3: {}
 
-  vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2):
+  vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -2971,13 +2971,13 @@ snapshots:
       rolldown: 1.2.16
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
       esbuild: 0.28.2
       fsevents: 2.3.3
 
-  vitefu@1.1.3(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)):
+  vitefu@1.1.3(vite@8.3.5(@types/node@26.6.12)(esbuild@0.28.2)):
     optionalDependencies:
-      vite: 8.3.5(@types/node@26.6.6)(esbuild@0.28.2)
+      vite: 8.3.5(@types/node@26.6.12)(esbuild@0.28.2)
 
   workerd@1.20261217.1:
     optionalDependencies:
@@ -2987,7 +2987,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261217.1
       '@cloudflare/workerd-windows-64': 1.20261217.1
 
-  wrangler@4.177.0(@types/node@26.6.6):
+  wrangler@4.177.0(@types/node@26.6.12):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261217.1)
@@ -2997,7 +2997,7 @@ snapshots:
       '@types/yargs': 17.0.24
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261217.1(@types/node@26.6.6)
+      miniflare: 5.20261217.1(@types/node@26.6.12)
       path-to-regexp: 6.3.0
       undici: 8.13.1
       unenv: 2.0.0-rc.24
