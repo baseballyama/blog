@@ -7,7 +7,7 @@ export interface Talk {
 	eventUrl: string | null;
 	/** 発表タイトル */
 	title: string;
-	/** スライド (Speaker Deck / GitHub Pages) */
+	/** スライド (Speaker Deck / Google Slides / GitHub Pages) */
 	slidesUrl?: string;
 	/** 録画 */
 	videoUrl?: string;
@@ -22,6 +22,14 @@ export interface TalkYear {
 
 // 新しい順。
 const talks: Talk[] = [
+	{
+		date: '2026-11-19',
+		event: 'Svelte Summit Ljubljana 2026',
+		eventUrl: 'https://www.sveltesummit.com/schedule',
+		title: 'Svelte and oxc: Where Things Stand, and Where They Could Go',
+		slidesUrl: 'https://docs.google.com/presentation/d/1JnZJdKwZP79auajxJ7WUdGAVIWxbKh4e/preview',
+		videoUrl: 'https://www.youtube.com/watch?v=MBTuJVnOtM8',
+	},
 	{
 		date: '2026-10-09',
 		event: 'Data Engineering Summit 2026',
