@@ -37,7 +37,7 @@ const groups: ProjectGroupSource[] = [
 			{
 				name: 'rsvelte',
 				description:
-					'A Svelte compiler written in Rust. Passes 100% of the official Svelte 5 compiler test suite and integrates natively with the OXC ecosystem. This site is built with it.',
+					'An experimental toolchain for Svelte 5 written in Rust: compile, lint, format and type check. The Svelte repository uses its formatter, and this site is built with it.',
 				language: 'Rust',
 				repo: 'baseballyama/rsvelte',
 				homepage: 'https://baseballyama.github.io/rsvelte/',
@@ -76,8 +76,8 @@ const groups: ProjectGroupSource[] = [
 				name: 'vite-devtools-svelte',
 				description: 'DevTools for Svelte 5. Runs as a Vite DevTools plugin or on its own.',
 				language: 'Svelte',
-				repo: 'baseballyama/vite-devtools-svelte',
-				homepage: 'https://baseballyama.github.io/vite-devtools-svelte/',
+				repo: 'sveltejs/vite-devtools-svelte',
+				homepage: 'https://sveltejs.github.io/vite-devtools-svelte/',
 			},
 			{
 				name: 'svelte-ast-print-playground',

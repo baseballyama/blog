@@ -79,4 +79,11 @@ for (const post of posts) {
 	fs.writeFileSync(dest, png);
 }
 
-console.log(`[ogp] generated ${posts.length} images`);
+// トップページ用。日付は出さない。
+const homeSvg = buildOgpSvg('Yuichiro Yamashita', '', avatar);
+fs.writeFileSync(
+	path.join(OUT_DIR, 'home.png'),
+	new Resvg(homeSvg, { font: { fontFiles, loadSystemFonts: false } }).render().asPng(),
+);
+
+console.log(`[ogp] generated ${posts.length + 1} images`);

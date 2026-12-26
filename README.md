@@ -141,7 +141,7 @@ would silently bypass the logic above.
 OGP images are the exception and are generated **outside** SvelteKit, by
 `scripts/build-ogp.mjs` into `static/ogp/`, because `@resvg/resvg-js` is a
 native Node addon that cannot run on Workers. URLs are unchanged
-(`/ogp/<locale>/<slug>.png`).
+(`/ogp/<locale>/<slug>.png`, plus `/ogp/home.png` for the top page).
 
 ## Structure
 
