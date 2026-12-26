@@ -33,7 +33,8 @@ export const profile: Profile = {
 		{
 			company: 'Fujitsu',
 			period: '2015-2020',
-			description: 'I joined after graduating from Keio University.',
+			description:
+				'After graduating from Keio University, I worked on development standards, processes, and tooling, and was posted to India to lead an offshore team.',
 		},
 	],
 	interests: [
