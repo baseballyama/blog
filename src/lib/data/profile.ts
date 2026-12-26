@@ -32,7 +32,7 @@ export const profile: Profile = {
 		},
 		{
 			company: 'Fujitsu',
-			period: 'Joined in 2015',
+			period: '2015-2020',
 			description: 'I joined after graduating from Keio University.',
 		},
 	],
