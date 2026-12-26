@@ -1,5 +1,4 @@
 {
-	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	"plugins": ["typescript", "unicorn", "oxc", "import"],
 	"categories": {
 		"correctness": "error",
@@ -7,7 +6,15 @@
 		"perf": "warn"
 	},
 	"rules": {
-		"import/no-unassigned-import": "off"
+		"import/no-unassigned-import": "off",
+		"svelte/block-lang": [
+			"warn",
+			{
+				"script": "ts"
+			}
+		],
+		"svelte/no-unused-class-name": "off",
+		"svelte/no-navigation-without-resolve": "off"
 	},
 	"ignorePatterns": ["build", ".svelte-kit", ".svelte-check", "static"]
 }

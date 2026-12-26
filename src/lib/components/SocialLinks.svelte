@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { socials } from '$lib/data/socials';
+	import { socials } from '#lib/data/socials.ts';
 </script>
 
 <ul class="socials">

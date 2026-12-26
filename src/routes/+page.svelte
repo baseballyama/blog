@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { version } from '$app/environment';
-	import { profile } from '$lib/data/profile';
-	import { contributions } from '$lib/data/contributions';
-	import { projectGroups } from '$lib/data/projects';
-	import { talkYears, primaryUrl } from '$lib/data/talks';
-	import { DEFAULT_LOCALE, blogPath, postPath } from '$lib/i18n';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
-	import SocialLinks from '$lib/components/SocialLinks.svelte';
-	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '$lib/config';
+	import { version } from '$app/env';
+	import { profile } from '#lib/data/profile.ts';
+	import { contributions } from '#lib/data/contributions.ts';
+	import { projectGroups } from '#lib/data/projects.ts';
+	import { talkYears, primaryUrl } from '#lib/data/talks.ts';
+	import { DEFAULT_LOCALE, blogPath, postPath } from '#lib/i18n.ts';
+	import ProjectCard from '#lib/components/ProjectCard.svelte';
+	import SocialLinks from '#lib/components/SocialLinks.svelte';
+	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '#lib/config.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -58,14 +58,14 @@
 		<div class="hero-intro">
 			<p>
 				I'm VP of Technology and Executive Officer at
-				<a href="https://flyle.io" target="_blank" rel="noopener noreferrer">Flyle</a>, where I lead the
-				architecture and development of SaaS products, AI agents and real-time voice infrastructure. I
-				still write code.
+				<a href="https://flyle.io" target="_blank" rel="noopener noreferrer">Flyle</a>, where I lead
+				the architecture and development of SaaS products, AI agents and real-time voice
+				infrastructure. I still write code.
 			</p>
 			<p>
 				I'm also a member of the
-				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team. My open
-				source work focuses on compilers, static analysis and developer tooling.
+				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team.
+				My open source work focuses on compilers, static analysis and developer tooling.
 			</p>
 		</div>
 
@@ -195,7 +195,7 @@
 			</div>
 			<ul class="talk-list">
 				{#each year.talks as talk (talk.title)}
-					{@const primary = primaryUrl(talk)}
+					{const primary = $derived(primaryUrl(talk))}
 					<li class="talk">
 						<p class="talk-meta">
 							<time datetime={talk.date}>{talk.date}</time>

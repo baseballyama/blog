@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { version } from '$app/environment';
-	import { SITE_URL, SITE_NAME } from '$lib/config';
+	import { version } from '$app/env';
+	import { SITE_URL, SITE_NAME } from '#lib/config.ts';
 	import {
 		UI,
 		LOCALE_LABEL,
@@ -9,8 +9,8 @@
 		otherLocale,
 		readingTime,
 		rssPath,
-	} from '$lib/i18n';
-	import LocaleNotice from '$lib/components/LocaleNotice.svelte';
+	} from '#lib/i18n.ts';
+	import LocaleNotice from '#lib/components/LocaleNotice.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -49,7 +49,7 @@
 		<!--
 			図のある記事だけが mermaid を読む。csr = false なので Svelte のクライアント
 			バンドルは無く、これは scripts/build-mermaid.mjs が別に吐いた素の ESM。
-			?v= はデプロイごとのキャッシュバスターで、$app/environment の version を使う。
+			?v= はデプロイごとのキャッシュバスターで、$app/env の version を使う。
 		-->
 		<script type="module" src="/generated/mermaid/mermaid.js?v={version}"></script>
 	{/if}
@@ -68,9 +68,9 @@
 		<h1 class="article-title" lang={post.locale}>{post.title}</h1>
 		<p class="article-meta">
 			{post.date} /
-			<a href="https://github.com/{post.author}" target="_blank" rel="noopener noreferrer"
-				>{post.author}</a
-			>
+			<a href="https://github.com/{post.author}" target="_blank" rel="noopener noreferrer">
+				{post.author}
+			</a>
 			/ {readingTime(locale, post.readingMinutes)}
 			{#if hasTranslation}
 				<a class="lang-switch" href={postPath(other, post.slug)} hreflang={other}>
@@ -84,7 +84,7 @@
 	</header>
 
 	<div class="prose" lang={post.locale}>
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+		<!-- oxlint-disable-next-line svelte/no-at-html-tags -->
 		{@html post.html}
 	</div>
 

@@ -1,10 +1,12 @@
-import { version } from '$app/environment';
-import { LOCALE_NOTICE_COOKIE, prefersJapanese } from '$lib/locale-notice';
+import { version } from '$app/env';
+import { LOCALE_NOTICE_COOKIE, prefersJapanese } from '#lib/locale-notice.ts';
 // app.html は Vite の minify 対象外で、書いた内容がそのまま全ページに乗る。
 // <head> のインラインスクリプトは scripts/build-head-inline.mjs が minify したものを
 // ここで差し込む（ソースと解説は src/lib/head-inline/ にあり、配信されない）。
-import headInline from '$lib/generated/head-inline.html?raw';
-import type { Handle, RequestEvent } from '@sveltejs/kit';
+import headInline from '#lib/generated/head-inline.html?raw';
+import { waitUntil } from 'cloudflare:workers';
+import type { RequestEvent } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 /**
  * エッジに置く控えの寿命。キャッシュキーにビルド version が入っているので、デプロイ
@@ -24,13 +26,7 @@ const EDGE_CACHE_CONTROL = `public, max-age=${EDGE_MAX_AGE}, immutable`;
  * たびに本文を丸ごと再取得させるだけになる。短い max-age を与えて
  * ブラウザキャッシュから返す方が速く、転送量も小さい。
  *
- * `private` には 2 つの役割がある。
- *   1. 言語バリアントを含む HTML を共有キャッシュに置かせない。
- *   2. adapter-cloudflare の Worker は worktop 経由で「Cache-Control が付いた
- *      レスポンスを*素の URL*をキーに Cache API へ載せる」処理を内蔵しており、
- *      そのキーは言語バリアントも version も区別しない。`private` はその層の
- *      判定 (`/(private|no-cache|no-store)/i`) に弾かれるので、内蔵キャッシュを
- *      迂回して下の版数付きキーだけが効く。
+ * `private` は、言語バリアントを含む HTML を共有キャッシュに置かせないため。
  *
  * 代償はデプロイ直後の最大 60 秒だけ古い HTML が見えること。エッジ側はキーに
  * version が入っていて常に最新なので、影響はその間に再訪した利用者に限られる。
@@ -126,8 +122,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		return withClientHeaders(new Response(null, { status: 304 }), etag, 'HIT');
 	}
 
-	// 開発サーバーでは platform が居ないことがあるので、無ければ素通しする。
-	const cache = event.platform?.caches?.default as EdgeCache | undefined;
+	// caches.default は Workers だけにある。無い環境では素通しする。
+	const { caches } = globalThis as { caches?: { default?: EdgeCache } };
+	const cache = caches?.default;
 	const key = cacheKey(event, variant);
 
 	if (isGet && cache) {
@@ -145,7 +142,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (cache && storable) {
 		const stored = new Response(response.clone().body, response);
 		stored.headers.set('cache-control', EDGE_CACHE_CONTROL);
-		event.platform?.ctx.waitUntil(cache.put(key, stored));
+		waitUntil(cache.put(key, stored));
 	}
 
 	return withClientHeaders(response, etag, storable ? 'MISS' : 'BYPASS');

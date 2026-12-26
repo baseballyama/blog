@@ -7,9 +7,9 @@
 		<SocialLinks />
 		<p>
 			&copy; 2026 baseballyama. Built with
-			<a href="https://github.com/baseballyama/rsvelte" target="_blank" rel="noopener noreferrer"
-				>rsvelte</a
-			>.
+			<a href="https://github.com/baseballyama/rsvelte" target="_blank" rel="noopener noreferrer">
+				rsvelte
+			</a>.
 		</p>
 	</div>
 </footer>

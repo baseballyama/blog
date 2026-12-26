@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { DEFAULT_LOCALE, blogPath, isLocale, type Locale } from '$lib/i18n';
+	import { DEFAULT_LOCALE, blogPath, isLocale, type Locale } from '#lib/i18n.ts';
 	import ThemeToggle from './ThemeToggle.svelte';
 
 	const path = $derived(page.url.pathname);

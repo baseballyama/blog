@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SITE_URL, SITE_NAME } from '$lib/config';
+	import { SITE_URL, SITE_NAME } from '#lib/config.ts';
 	import {
 		UI,
 		LOCALE_LABEL,
@@ -8,8 +8,8 @@
 		otherLocale,
 		readingTime,
 		rssPath,
-	} from '$lib/i18n';
-	import LocaleNotice from '$lib/components/LocaleNotice.svelte';
+	} from '#lib/i18n.ts';
+	import LocaleNotice from '#lib/components/LocaleNotice.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -57,7 +57,9 @@
 					<li>
 						<a href={postPath(locale, post.slug)}>
 							<span class="post-item-title" lang={post.locale}>{post.title}</span>
-							<span class="post-item-date">{post.date} · {readingTime(locale, post.readingMinutes)}</span>
+							<span class="post-item-date">
+								{post.date} · {readingTime(locale, post.readingMinutes)}
+							</span>
 						</a>
 					</li>
 				{/each}
