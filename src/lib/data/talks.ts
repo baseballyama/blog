@@ -23,6 +23,14 @@ export interface TalkYear {
 // 新しい順。
 const talks: Talk[] = [
 	{
+		date: '2026-10-09',
+		event: 'Data Engineering Summit 2026',
+		eventUrl: null,
+		title: '不可逆な意思決定を避けながら10億超の顧客データを AI Ready にするデータ基盤設計',
+		slidesUrl:
+			'https://speakerdeck.com/baseballyama/fukyagakuna-ishi-kettei-o-sake-nagara-10-okuchou-no-kokyaku-deta-o-ai-ready-ni-suru-deta-kiban-sekkei',
+	},
+	{
 		date: '2025-11-21',
 		event: 'アーキテクチャConference 2025',
 		eventUrl: 'https://architecture-con.findy-tools.io/2025',

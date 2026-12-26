@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { version } from '$app/environment';
 	import { profile } from '$lib/data/profile';
+	import { contributions } from '$lib/data/contributions';
 	import { projectGroups } from '$lib/data/projects';
 	import { talkYears, primaryUrl } from '$lib/data/talks';
 	import { DEFAULT_LOCALE, blogPath, postPath } from '$lib/i18n';
@@ -10,6 +11,8 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	const ogImage = `${SITE_URL}/ogp/home.png`;
 </script>
 
 <svelte:head>
@@ -19,6 +22,13 @@
 	<meta property="og:description" content={SITE_DESCRIPTION} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={SITE_URL} />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:width" content="1260" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={ogImage} />
+	<link rel="canonical" href={SITE_URL} />
 </svelte:head>
 
 <section class="hero container wide">
@@ -45,20 +55,19 @@
 		<p class="hero-eyebrow">{profile.title} — {profile.location}</p>
 		<h1 class="hero-name">{profile.name}</h1>
 
-		<dl class="facts">
-			{#each profile.facts as fact (fact.label)}
-				<div class="fact">
-					<dt>{fact.label}</dt>
-					<dd>
-						{#if fact.href}
-							<a href={fact.href} target="_blank" rel="noopener noreferrer">{fact.value}</a>
-						{:else}
-							{fact.value}
-						{/if}
-					</dd>
-				</div>
-			{/each}
-		</dl>
+		<div class="hero-intro">
+			<p>
+				I'm VP of Technology and Executive Officer at
+				<a href="https://flyle.io" target="_blank" rel="noopener noreferrer">Flyle</a>, where I lead
+				the architecture and development of SaaS products, AI agents and real-time voice
+				infrastructure. I still write code.
+			</p>
+			<p>
+				I'm also a member of the
+				<a href="https://svelte.dev" target="_blank" rel="noopener noreferrer">Svelte</a> core team. My
+				open source work focuses on compilers, static analysis and developer tooling.
+			</p>
+		</div>
 
 		<div class="hero-meta">
 			<SocialLinks />
@@ -85,11 +94,72 @@
 	</aside>
 </section>
 
+<section class="section container wide" id="background">
+	<header class="section-head">
+		<h2 class="section-label">Background</h2>
+		<p class="section-note">Where I work, and what I like to think about.</p>
+	</header>
+	{#each profile.experiences as experience (experience.company)}
+		<section class="group">
+			<div class="group-head">
+				<h3 class="group-title">
+					{#if experience.href}
+						<a href={experience.href} target="_blank" rel="noopener noreferrer">
+							{experience.company}
+						</a>
+					{:else}
+						{experience.company}
+					{/if}
+				</h3>
+				<p class="group-count">{experience.period}</p>
+			</div>
+			<div class="experience">
+				{#if experience.role}
+					<p class="experience-role">{experience.role}</p>
+				{/if}
+				<p class="experience-desc">{experience.description}</p>
+			</div>
+		</section>
+	{/each}
+	<section class="group">
+		<div class="group-head">
+			<h3 class="group-title">Interests</h3>
+		</div>
+		<ul class="interest-list">
+			{#each profile.interests as interest (interest)}
+				<li>{interest}</li>
+			{/each}
+		</ul>
+	</section>
+</section>
+
 <section class="section container wide" id="projects">
 	<header class="section-head">
 		<h2 class="section-label">Projects</h2>
-		<p class="section-note">Open source I build and maintain, grouped by what it is for.</p>
+		<p class="section-note">Open source I contribute to, build and maintain.</p>
 	</header>
+	<section class="group">
+		<div class="group-head">
+			<h3 class="group-title">Upstream</h3>
+			<p class="group-count">{contributions.length} projects</p>
+			<p class="group-note">Selected changes to projects that others lead.</p>
+		</div>
+		<ul class="project-list">
+			{#each contributions as contribution (contribution.name)}
+				<li class="project">
+					<a
+						class="project-name"
+						href={contribution.href}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{contribution.name}
+					</a>
+					<p class="project-desc">{contribution.description}</p>
+				</li>
+			{/each}
+		</ul>
+	</section>
 	{#each projectGroups as group (group.title)}
 		<section class="group">
 			<div class="group-head">

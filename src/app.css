@@ -332,38 +332,23 @@ main {
 	text-underline-offset: 3px;
 }
 
-/* 事実の行（旧・自己紹介文の置き換え） */
-.facts {
-	margin: 2.5rem 0 0;
-	padding: 0;
-	border-top: 1px solid var(--border);
+/* 自己紹介文 */
+.hero-intro {
+	margin-top: 2rem;
 	max-width: 34rem;
 }
-.fact {
-	display: grid;
-	grid-template-columns: 8.5rem 1fr;
-	gap: 1rem;
-	padding: 0.7rem 0;
-	border-bottom: 1px solid var(--border);
-}
-.fact dt {
-	font-family: var(--font-mono);
-	font-size: 0.875rem;
-	text-transform: uppercase;
-	letter-spacing: 0.09em;
-	color: var(--fg-faint);
-	line-height: 2;
-}
-.fact dd {
+.hero-intro p {
 	margin: 0;
-	font-size: 0.95rem;
 }
-.fact dd a {
+.hero-intro p + p {
+	margin-top: 1rem;
+}
+.hero-intro a {
 	text-decoration: underline;
 	text-decoration-color: var(--border-strong);
 	text-underline-offset: 3px;
 }
-.fact dd a:hover {
+.hero-intro a:hover {
 	text-decoration-color: var(--accent);
 }
 
@@ -451,6 +436,29 @@ main {
 	font-size: 0.875rem;
 	line-height: 1.6;
 	color: var(--fg-muted);
+}
+
+/* 経歴と関心 */
+.experience p {
+	margin: 0;
+	max-width: 46rem;
+}
+.experience-role {
+	font-weight: 600;
+}
+.experience-desc {
+	color: var(--fg-muted);
+}
+.experience-role + .experience-desc {
+	margin-top: 0.35rem;
+}
+.interest-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.interest-list li + li {
+	margin-top: 0.35rem;
 }
 
 /* プロジェクト。罫線は項目と項目の"間"だけに引く。
@@ -945,14 +953,6 @@ a.talk-title:hover {
 		width: 76px;
 		height: 76px;
 		margin-bottom: 1.25rem;
-	}
-	.fact {
-		grid-template-columns: 1fr;
-		gap: 0;
-		padding: 0.6rem 0;
-	}
-	.fact dt {
-		line-height: 1.6;
 	}
 	.project-meta {
 		gap: 0.75rem;
